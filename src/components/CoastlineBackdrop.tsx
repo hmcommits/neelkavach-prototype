@@ -1,13 +1,13 @@
 export default function CoastlineBackdrop() {
   return (
     <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[110vh] overflow-hidden">
-      <div className="animate-drift absolute -left-32 -top-20 h-[520px] w-[520px] rounded-full bg-cyan-glow/[0.10] blur-[120px]" />
+      <div className="animate-drift absolute -left-32 -top-20 h-[520px] w-[520px] rounded-full bg-cyan-glow/[0.14] blur-[120px]" />
       <div
-        className="animate-drift absolute -right-24 top-24 h-[460px] w-[460px] rounded-full bg-emerald-glow/[0.08] blur-[120px]"
+        className="animate-drift absolute -right-24 top-24 h-[460px] w-[460px] rounded-full bg-emerald-glow/[0.12] blur-[120px]"
         style={{ animationDelay: "3s" }}
       />
       <div
-        className="animate-drift absolute left-1/3 top-[60%] h-[420px] w-[420px] rounded-full bg-teal-glow/[0.09] blur-[130px]"
+        className="animate-drift absolute left-1/3 top-[60%] h-[420px] w-[420px] rounded-full bg-teal-glow/[0.13] blur-[130px]"
         style={{ animationDelay: "6s" }}
       />
 
@@ -31,9 +31,9 @@ export default function CoastlineBackdrop() {
         />
         <defs>
           <linearGradient id="waveGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#22d3ee" stopOpacity="0" />
-            <stop offset="50%" stopColor="#22d3ee" stopOpacity="0.9" />
-            <stop offset="100%" stopColor="#34d399" stopOpacity="0" />
+            <stop offset="0%" stopColor="#0891b2" stopOpacity="0" />
+            <stop offset="50%" stopColor="#0891b2" stopOpacity="0.7" />
+            <stop offset="100%" stopColor="#059669" stopOpacity="0" />
           </linearGradient>
         </defs>
       </svg>

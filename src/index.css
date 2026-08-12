@@ -5,32 +5,32 @@
   --font-body: "Manrope", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
 
-  --color-abyss: #030f12;
-  --color-deep: #061a1f;
-  --color-sea: #0a2530;
-  --color-tide: #0e3540;
-  --color-cyan-glow: #22d3ee;
-  --color-teal-glow: #14b8a6;
-  --color-emerald-glow: #34d399;
-  --color-sand: #f0b45c;
-  --color-coral: #fb7185;
-  --color-mist: #a8c5cc;
+  --color-abyss: #f6f9fa;
+  --color-deep: #eef4f5;
+  --color-sea: #e3eef0;
+  --color-tide: #d2e6e9;
+  --color-cyan-glow: #0891b2;
+  --color-teal-glow: #0d9488;
+  --color-emerald-glow: #059669;
+  --color-sand: #b45309;
+  --color-coral: #e11d48;
+  --color-mist: #2f4750;
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 html, body {
   background: var(--color-abyss);
-  color: #e7f3f4;
+  color: #10242b;
   font-family: var(--font-body);
   scroll-behavior: smooth;
 }
 
 ::selection {
-  background: rgba(34, 211, 238, 0.35);
-  color: #fff;
+  background: rgba(8, 145, 178, 0.22);
+  color: #082f36;
 }
 
 ::-webkit-scrollbar {
@@ -41,13 +41,13 @@ html, body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 197, 204, 0.25);
+  background: rgba(15, 60, 68, 0.18);
   border-radius: 999px;
   border: 2px solid transparent;
   background-clip: content-box;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 197, 204, 0.45);
+  background: rgba(15, 60, 68, 0.32);
   background-clip: content-box;
 }
 
@@ -60,41 +60,43 @@ html, body {
 
 .bg-ocean-radial {
   background:
-    radial-gradient(circle at 15% 0%, rgba(34, 211, 238, 0.14), transparent 45%),
-    radial-gradient(circle at 85% 20%, rgba(52, 211, 153, 0.10), transparent 50%),
-    radial-gradient(circle at 50% 100%, rgba(14, 165, 233, 0.10), transparent 55%),
+    radial-gradient(circle at 15% 0%, rgba(8, 145, 178, 0.10), transparent 45%),
+    radial-gradient(circle at 85% 20%, rgba(5, 150, 105, 0.08), transparent 50%),
+    radial-gradient(circle at 50% 100%, rgba(13, 148, 136, 0.08), transparent 55%),
     var(--color-abyss);
 }
 
 .glass {
-  background: linear-gradient(180deg, rgba(17, 51, 59, 0.55), rgba(8, 26, 31, 0.55));
-  border: 1px solid rgba(148, 197, 204, 0.12);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0.42));
+  border: 1px solid rgba(13, 45, 51, 0.09);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 1px 2px rgba(13, 45, 51, 0.04);
 }
 
 .glass-strong {
-  background: linear-gradient(180deg, rgba(20, 60, 68, 0.75), rgba(6, 22, 27, 0.85));
-  border: 1px solid rgba(148, 197, 204, 0.16);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.78));
+  border: 1px solid rgba(13, 45, 51, 0.1);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 1px 3px rgba(13, 45, 51, 0.06);
 }
 
 .text-gradient {
-  background: linear-gradient(95deg, #7ee8d4 0%, #22d3ee 45%, #5eead4 100%);
+  background: linear-gradient(95deg, #0d9488 0%, #0891b2 45%, #0e7490 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .glow-cyan {
-  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.25), 0 8px 40px -8px rgba(34, 211, 238, 0.35);
+  box-shadow: 0 0 0 1px rgba(8, 145, 178, 0.25), 0 8px 40px -8px rgba(8, 145, 178, 0.3);
 }
 
 .grid-overlay {
   background-image:
-    linear-gradient(rgba(148, 197, 204, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 197, 204, 0.06) 1px, transparent 1px);
+    linear-gradient(rgba(13, 45, 51, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13, 45, 51, 0.05) 1px, transparent 1px);
   background-size: 42px 42px;
 }
 
@@ -102,7 +104,7 @@ html, body {
   content: "";
   position: absolute;
   inset: 0;
-  opacity: 0.035;
+  opacity: 0.02;
   pointer-events: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
@@ -137,7 +139,7 @@ html, body {
   100% { background-position: 200% 0; }
 }
 .animate-shimmer {
-  background-image: linear-gradient(100deg, transparent 30%, rgba(255,255,255,0.10) 50%, transparent 70%);
+  background-image: linear-gradient(100deg, transparent 30%, rgba(13, 45, 51, 0.06) 50%, transparent 70%);
   background-size: 200% 100%;
   animation: shimmer 3s ease-in-out infinite;
 }

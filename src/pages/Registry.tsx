@@ -42,10 +42,10 @@ export default function Registry() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <SectionKicker>Live Coastal Registry</SectionKicker>
-          <h1 className="mt-4 font-display text-3xl font-semibold text-white sm:text-4xl">
-            The map <span className="text-mist/50">is</span> the interface.
+          <h1 className="mt-4 font-display text-3xl font-semibold text-slate-900 sm:text-4xl">
+            The map <span className="text-mist/68">is</span> the interface.
           </h1>
-          <p className="mt-3 max-w-xl text-sm leading-relaxed text-mist/65">
+          <p className="mt-3 max-w-xl text-sm leading-relaxed text-mist/78">
             Drone imagery of a monitored mangrove corridor — every pin is a registered plot along
             the creek. Verified patches thicken as growth is confirmed, from a first planting
             tranche to full canopy maturity.
@@ -74,19 +74,19 @@ export default function Registry() {
             <div className="absolute inset-0 bg-abyss/45" />
 
             {/* framed foreground photo + pins, true to the image's own aspect ratio */}
-            <div className="relative mx-auto h-full aspect-[2/3] overflow-hidden rounded-xl shadow-2xl ring-1 ring-white/10">
+            <div className="relative mx-auto h-full aspect-[2/3] overflow-hidden rounded-xl shadow-2xl ring-1 ring-slate-900/10">
               <SatelliteMap projects={filtered} selected={selected} onSelect={setSelected} />
             </div>
           </div>
 
           {/* Legend */}
-          <div className="relative flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/[0.06] px-4 py-4 text-[11px] text-mist/60 sm:px-6">
-            <span className="font-semibold uppercase tracking-wider text-mist/40">Status</span>
+          <div className="relative flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-slate-900/[0.08] px-4 py-4 text-[11px] text-mist/75 sm:px-6">
+            <span className="font-semibold uppercase tracking-wider text-mist/62">Status</span>
             <LegendDot color="#34d399" label="Verified" />
             <LegendDot color="#f0b45c" label="Under Review" />
             <LegendDot color="#fb7185" label="Flagged" />
             <LegendDot color="#a78bfa" label="Drone Dispatched" />
-            <span className="ml-0 font-semibold uppercase tracking-wider text-mist/40 sm:ml-4">Size</span>
+            <span className="ml-0 font-semibold uppercase tracking-wider text-mist/62 sm:ml-4">Size</span>
             <span>Planted → Survival → Canopy Maturity</span>
           </div>
         </Card>
@@ -105,14 +105,14 @@ export default function Registry() {
                 <ProjectDetail project={activeProject} onClose={() => setSelected(null)} />
               </motion.div>
             ) : (
-              <Card className="flex h-full min-h-[300px] items-center justify-center p-8 text-center text-sm text-mist/50">
+              <Card className="flex h-full min-h-[300px] items-center justify-center p-8 text-center text-sm text-mist/68">
                 Select a site on the map to view its verification record.
               </Card>
             )}
           </AnimatePresence>
 
           <Card className="mt-4 max-h-[320px] overflow-y-auto p-3">
-            <p className="px-2 pb-2 pt-1 text-[11px] font-semibold uppercase tracking-wider text-mist/40">
+            <p className="px-2 pb-2 pt-1 text-[11px] font-semibold uppercase tracking-wider text-mist/62">
               {filtered.length} sites
             </p>
             <div className="space-y-1">
@@ -121,7 +121,7 @@ export default function Registry() {
                   key={p.id}
                   onClick={() => setSelected(p.id)}
                   className={`flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-xs transition-colors ${
-                    selected === p.id ? "bg-cyan-glow/10 text-white" : "text-mist/70 hover:bg-white/[0.04]"
+                    selected === p.id ? "bg-cyan-glow/10 text-slate-900" : "text-mist/82 hover:bg-slate-900/[0.04]"
                   }`}
                 >
                   <span className="flex items-center gap-2">
@@ -140,7 +140,7 @@ export default function Registry() {
                     />
                     {p.name}
                   </span>
-                  <ChevronRight size={13} className="text-mist/30" />
+                  <ChevronRight size={13} className="text-mist/58" />
                 </button>
               ))}
             </div>
@@ -163,14 +163,14 @@ function FilterGroup<T extends string>({
   onChange: (v: T) => void;
 }) {
   return (
-    <div className="flex flex-wrap items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.02] p-1">
-      <span className="pl-2.5 pr-1 text-[10px] font-semibold uppercase tracking-wider text-mist/40">{label}</span>
+    <div className="flex flex-wrap items-center gap-1.5 rounded-full border border-slate-900/10 bg-slate-900/[0.02] p-1">
+      <span className="pl-2.5 pr-1 text-[10px] font-semibold uppercase tracking-wider text-mist/62">{label}</span>
       {options.map((opt) => (
         <button
           key={opt}
           onClick={() => onChange(opt)}
           className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
-            value === opt ? "bg-cyan-glow/15 text-cyan-glow" : "text-mist/60 hover:text-white"
+            value === opt ? "bg-cyan-glow/15 text-cyan-glow" : "text-mist/75 hover:text-slate-900"
           }`}
         >
           {opt}
@@ -201,15 +201,15 @@ function ProjectDetail({ project, onClose }: { project: CoastalProject; onClose:
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="font-mono text-[11px] text-cyan-glow/70">{project.id}</p>
-          <h3 className="mt-1 font-display text-lg font-semibold leading-snug text-white">{project.name}</h3>
-          <p className="mt-0.5 text-xs text-mist/55">
+          <h3 className="mt-1 font-display text-lg font-semibold leading-snug text-slate-900">{project.name}</h3>
+          <p className="mt-0.5 text-xs text-mist/72">
             {project.state} · {project.coast} coast
           </p>
           <p className="mt-1 flex items-center gap-1.5 text-xs italic text-emerald-glow/90">
             <Leaf size={11} /> {project.species}
           </p>
         </div>
-        <button onClick={onClose} className="rounded-lg p-1.5 text-mist/50 hover:bg-white/5 hover:text-white">
+        <button onClick={onClose} className="rounded-lg p-1.5 text-mist/68 hover:bg-slate-900/5 hover:text-slate-900">
           <X size={16} />
         </button>
       </div>
@@ -220,14 +220,14 @@ function ProjectDetail({ project, onClose }: { project: CoastalProject; onClose:
       </div>
 
       <div className="mt-5">
-        <div className="flex items-center justify-between text-[11px] text-mist/55">
+        <div className="flex items-center justify-between text-[11px] text-mist/72">
           <span>Milestone progress</span>
-          <span className="font-semibold text-white">{project.stage}</span>
+          <span className="font-semibold text-slate-900">{project.stage}</span>
         </div>
         <div className="mt-2">
           <ProgressBar value={stageProgress[project.stage]} tone={project.status === "Flagged" ? "rose" : "cyan"} />
         </div>
-        <div className="mt-1.5 flex justify-between text-[10px] text-mist/40">
+        <div className="mt-1.5 flex justify-between text-[10px] text-mist/62">
           <span>Planted</span>
           <span>Survival (40cm)</span>
           <span>Canopy Maturity</span>
@@ -241,12 +241,12 @@ function ProjectDetail({ project, onClose }: { project: CoastalProject; onClose:
         <Metric icon={Users} label="Reputation" value={`${project.reputationScore}/100`} />
       </div>
 
-      <div className="mt-5 space-y-2 border-t border-white/[0.06] pt-4 text-xs text-mist/60">
+      <div className="mt-5 space-y-2 border-t border-slate-900/[0.08] pt-4 text-xs text-mist/75">
         <div className="flex items-center gap-2">
-          <Users size={13} className="text-mist/40" /> Submitted by <span className="text-mist/85">{project.ngo}</span>
+          <Users size={13} className="text-mist/62" /> Submitted by <span className="text-mist/90">{project.ngo}</span>
         </div>
         <div className="flex items-center gap-2">
-          <CalendarClock size={13} className="text-mist/40" /> Registered {project.registeredOn} · last verified {project.lastVerified}
+          <CalendarClock size={13} className="text-mist/62" /> Registered {project.registeredOn} · last verified {project.lastVerified}
         </div>
       </div>
     </Card>
@@ -265,12 +265,12 @@ function Metric({
   sub?: string;
 }) {
   return (
-    <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
-      <div className="flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-wider text-mist/45">
+    <div className="rounded-xl border border-slate-900/[0.06] bg-slate-900/[0.02] p-3">
+      <div className="flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-wider text-mist/65">
         <Icon size={11} /> {label}
       </div>
-      <p className="mt-1.5 font-display text-base font-semibold text-white">{value}</p>
-      {sub && <p className="text-[10px] text-mist/45">{sub}</p>}
+      <p className="mt-1.5 font-display text-base font-semibold text-slate-900">{value}</p>
+      {sub && <p className="text-[10px] text-mist/65">{sub}</p>}
     </div>
   );
 }

@@ -68,9 +68,9 @@ export const creditTimeSeries = [
 ];
 
 export const ecosystemBreakdown = [
-  { name: "Mangrove", value: 68, color: "#22d3ee" },
-  { name: "Seagrass", value: 19, color: "#34d399" },
-  { name: "Salt Marsh", value: 13, color: "#f0b45c" },
+  { name: "Mangrove", value: 68, color: "#0891b2" },
+  { name: "Seagrass", value: 19, color: "#059669" },
+  { name: "Salt Marsh", value: 13, color: "#b45309" },
 ];
 
 export interface VerificationQueueItem {
@@ -133,12 +133,12 @@ export const ledgerBlocks: LedgerBlock[] = [
 ];
 
 export const contractRegistry = [
-  { name: "ProjectRegistry", desc: "Stores pre-registration data — declared species, region, boundary-polygon hash, baseline imagery hash.", txCount: 1842, color: "#22d3ee" },
-  { name: "VerificationLog", desc: "Append-only log of each check's result (geotag, tide, species, density, satellite cross-check) with timestamp + evidence hash.", txCount: 15230, color: "#34d399" },
-  { name: "CreditIssuance", desc: "Mints credit tokens only when VerificationLog shows required steps passed; encodes milestone tranches.", txCount: 4108, color: "#f0b45c" },
-  { name: "BufferPool", desc: "Withholds a percentage of every minted credit; auto-retires pooled credits against confirmed reversals.", txCount: 4108, color: "#fb7185" },
-  { name: "ReputationRegistry", desc: "Tracks NGO submitter and fisherman-verifier accuracy scores; adjusts review-intensity thresholds.", txCount: 926, color: "#a78bfa" },
-  { name: "DisputeResolution", desc: "Handles boundary/buffer-zone disputes; logs fisherman override reports.", txCount: 63, color: "#38bdf8" },
+  { name: "ProjectRegistry", desc: "Stores pre-registration data — declared species, region, boundary-polygon hash, baseline imagery hash.", txCount: 1842, color: "#0891b2" },
+  { name: "VerificationLog", desc: "Append-only log of each check's result (geotag, tide, species, density, satellite cross-check) with timestamp + evidence hash.", txCount: 15230, color: "#059669" },
+  { name: "CreditIssuance", desc: "Mints credit tokens only when VerificationLog shows required steps passed; encodes milestone tranches.", txCount: 4108, color: "#b45309" },
+  { name: "BufferPool", desc: "Withholds a percentage of every minted credit; auto-retires pooled credits against confirmed reversals.", txCount: 4108, color: "#e11d48" },
+  { name: "ReputationRegistry", desc: "Tracks NGO submitter and fisherman-verifier accuracy scores; adjusts review-intensity thresholds.", txCount: 926, color: "#7c3aed" },
+  { name: "DisputeResolution", desc: "Handles boundary/buffer-zone disputes; logs fisherman override reports.", txCount: 63, color: "#0369a1" },
 ];
 
 export interface CreditBatch {

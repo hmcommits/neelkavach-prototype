@@ -15,9 +15,9 @@ import { creditBatches, type CreditBatch } from "../data/mock";
 import { Card, SectionKicker, Badge, GlowButton } from "../components/ui";
 
 const ecoColor: Record<string, string> = {
-  Mangrove: "#22d3ee",
-  Seagrass: "#34d399",
-  "Salt Marsh": "#f0b45c",
+  Mangrove: "#0891b2",
+  Seagrass: "#059669",
+  "Salt Marsh": "#b45309",
 };
 
 export default function Marketplace() {
@@ -26,10 +26,10 @@ export default function Marketplace() {
   return (
     <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
       <SectionKicker>Credit Marketplace</SectionKicker>
-      <h1 className="mt-4 font-display text-3xl font-semibold text-white sm:text-4xl">
+      <h1 className="mt-4 font-display text-3xl font-semibold text-slate-900 sm:text-4xl">
         Every credit, traceable to a patch of coastline.
       </h1>
-      <p className="mt-3 max-w-2xl text-sm leading-relaxed text-mist/65">
+      <p className="mt-3 max-w-2xl text-sm leading-relaxed text-mist/78">
         Verified batches available for retirement, each backed by a public, auditable
         verification trail — not just a certificate PDF.
       </p>
@@ -47,30 +47,30 @@ export default function Marketplace() {
                 <Badge tone="slate">
                   <Leaf size={11} style={{ color: ecoColor[b.ecosystem] }} /> {b.ecosystem}
                 </Badge>
-                <span className="font-mono text-[10px] text-mist/40">{b.vintage}</span>
+                <span className="font-mono text-[10px] text-mist/62">{b.vintage}</span>
               </div>
-              <h3 className="mt-3 font-display text-base font-semibold text-white">{b.project}</h3>
-              <p className="mt-1 font-mono text-[10.5px] text-mist/40">{b.id}</p>
+              <h3 className="mt-3 font-display text-base font-semibold text-slate-900">{b.project}</h3>
+              <p className="mt-1 font-mono text-[10.5px] text-mist/62">{b.id}</p>
 
-              <div className="mt-4 flex items-center gap-1.5 text-xs text-mist/60">
+              <div className="mt-4 flex items-center gap-1.5 text-xs text-mist/75">
                 <Waves size={12} className="text-cyan-glow" />
                 {b.coBenefit}
               </div>
 
-              <div className="mt-4 flex items-end justify-between border-t border-white/[0.06] pt-4">
+              <div className="mt-4 flex items-end justify-between border-t border-slate-900/[0.06] pt-4">
                 <div>
-                  <p className="text-[10px] uppercase tracking-wider text-mist/40">Available</p>
-                  <p className="font-display text-lg font-semibold text-white">{b.tonnesAvailable.toLocaleString()} <span className="text-xs text-mist/50">tCO₂e</span></p>
+                  <p className="text-[10px] uppercase tracking-wider text-mist/62">Available</p>
+                  <p className="font-display text-lg font-semibold text-slate-900">{b.tonnesAvailable.toLocaleString()} <span className="text-xs text-mist/68">tCO₂e</span></p>
                 </div>
                 <div className="text-right">
-                  <p className="text-[10px] uppercase tracking-wider text-mist/40">Price</p>
-                  <p className="font-display text-lg font-semibold text-white">₹{b.pricePerTonne.toLocaleString("en-IN")}<span className="text-xs text-mist/50">/t</span></p>
+                  <p className="text-[10px] uppercase tracking-wider text-mist/62">Price</p>
+                  <p className="font-display text-lg font-semibold text-slate-900">₹{b.pricePerTonne.toLocaleString("en-IN")}<span className="text-xs text-mist/68">/t</span></p>
                 </div>
               </div>
 
               <button
                 onClick={() => setActive(b)}
-                className="mt-4 flex items-center justify-center gap-1.5 rounded-full border border-white/15 py-2 text-xs font-semibold text-mist/75 transition-colors hover:border-cyan-glow/40 hover:text-white"
+                className="mt-4 flex items-center justify-center gap-1.5 rounded-full border border-slate-900/12 py-2 text-xs font-semibold text-mist/85 transition-colors hover:border-cyan-glow/40 hover:text-slate-900"
               >
                 View transparency certificate <ArrowRight size={12} />
               </button>
@@ -110,10 +110,10 @@ function CertificateModal({ batch, onClose }: { batch: CreditBatch; onClose: () 
           <div className="flex items-start justify-between">
             <div>
               <Badge tone="slate"><Leaf size={11} style={{ color: ecoColor[batch.ecosystem] }} /> {batch.ecosystem}</Badge>
-              <h3 className="mt-2.5 font-display text-lg font-semibold text-white">{batch.project}</h3>
-              <p className="font-mono text-[11px] text-mist/45">{batch.id} · vintage {batch.vintage}</p>
+              <h3 className="mt-2.5 font-display text-lg font-semibold text-slate-900">{batch.project}</h3>
+              <p className="font-mono text-[11px] text-mist/65">{batch.id} · vintage {batch.vintage}</p>
             </div>
-            <button onClick={onClose} className="rounded-lg p-1.5 text-mist/50 hover:bg-white/5 hover:text-white">
+            <button onClick={onClose} className="rounded-lg p-1.5 text-mist/68 hover:bg-slate-900/5 hover:text-slate-900">
               <X size={16} />
             </button>
           </div>
@@ -130,41 +130,41 @@ function CertificateModal({ batch, onClose }: { batch: CreditBatch; onClose: () 
                     "Verification hashes recorded on Hyperledger Fabric",
                     "Registry state anchored to Polygon",
                   ].map((t) => (
-                    <div key={t} className="flex items-center gap-2 text-xs text-mist/65">
+                    <div key={t} className="flex items-center gap-2 text-xs text-mist/78">
                       <Check size={13} className="shrink-0 text-emerald-glow" /> {t}
                     </div>
                   ))}
                 </div>
 
-                <div className="mt-5 grid grid-cols-2 gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] p-3.5 text-xs">
+                <div className="mt-5 grid grid-cols-2 gap-3 rounded-xl border border-slate-900/[0.06] bg-slate-900/[0.02] p-3.5 text-xs">
                   <div>
-                    <p className="text-mist/45">Buffer pool withheld</p>
-                    <p className="mt-0.5 font-semibold text-white">{batch.buffer}%</p>
+                    <p className="text-mist/65">Buffer pool withheld</p>
+                    <p className="mt-0.5 font-semibold text-slate-900">{batch.buffer}%</p>
                   </div>
                   <div>
-                    <p className="text-mist/45">Co-benefit</p>
-                    <p className="mt-0.5 font-semibold text-white">{batch.coBenefit}</p>
+                    <p className="text-mist/65">Co-benefit</p>
+                    <p className="mt-0.5 font-semibold text-slate-900">{batch.coBenefit}</p>
                   </div>
                 </div>
 
                 <div className="mt-5">
-                  <p className="text-xs font-medium text-mist/60">Tonnes to retire</p>
+                  <p className="text-xs font-medium text-mist/75">Tonnes to retire</p>
                   <div className="mt-2 flex items-center gap-3">
                     <button
                       onClick={() => setQty((q) => Math.max(1, q - 5))}
-                      className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-mist/70 hover:text-white"
+                      className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-900/12 text-mist/82 hover:text-slate-900"
                     >
                       <Minus size={14} />
                     </button>
-                    <span className="font-mono text-lg text-white">{qty}</span>
+                    <span className="font-mono text-lg text-slate-900">{qty}</span>
                     <button
                       onClick={() => setQty((q) => Math.min(batch.tonnesAvailable, q + 5))}
-                      className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-mist/70 hover:text-white"
+                      className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-900/12 text-mist/82 hover:text-slate-900"
                     >
                       <Plus size={14} />
                     </button>
-                    <span className="ml-auto text-sm text-mist/60">
-                      = <span className="font-semibold text-white">₹{(qty * batch.pricePerTonne).toLocaleString("en-IN")}</span>
+                    <span className="ml-auto text-sm text-mist/75">
+                      = <span className="font-semibold text-slate-900">₹{(qty * batch.pricePerTonne).toLocaleString("en-IN")}</span>
                     </span>
                   </div>
                 </div>
@@ -172,7 +172,7 @@ function CertificateModal({ batch, onClose }: { batch: CreditBatch; onClose: () 
                 <GlowButton className="mt-6 w-full justify-center" onClick={() => setRetired(true)}>
                   Retire {qty} tCO₂e credits
                 </GlowButton>
-                <p className="mt-2 text-center text-[10.5px] text-mist/35">Prototype only — no transaction is executed</p>
+                <p className="mt-2 text-center text-[10.5px] text-mist/60">Prototype only — no transaction is executed</p>
               </motion.div>
             ) : (
               <motion.div
@@ -189,16 +189,16 @@ function CertificateModal({ batch, onClose }: { batch: CreditBatch; onClose: () 
                 >
                   <BadgeCheck size={30} />
                 </motion.div>
-                <h4 className="mt-4 font-display text-lg font-semibold text-white">Retirement certificate issued</h4>
-                <p className="mt-1.5 max-w-xs text-xs leading-relaxed text-mist/55">
-                  {qty} tCO₂e from {batch.project} permanently retired. Recorded via <span className="text-white">CreditIssuance</span> and anchored on-chain.
+                <h4 className="mt-4 font-display text-lg font-semibold text-slate-900">Retirement certificate issued</h4>
+                <p className="mt-1.5 max-w-xs text-xs leading-relaxed text-mist/72">
+                  {qty} tCO₂e from {batch.project} permanently retired. Recorded via <span className="text-slate-900">CreditIssuance</span> and anchored on-chain.
                 </p>
-                <div className="mt-4 w-full rounded-lg border border-white/[0.08] bg-white/[0.03] p-3 text-left font-mono text-[10px] text-cyan-glow/80">
+                <div className="mt-4 w-full rounded-lg border border-slate-900/[0.08] bg-slate-900/[0.03] p-3 text-left font-mono text-[10px] text-cyan-glow/80">
                   cert: NK-RET-{batch.id.slice(-4)}-{qty}
                   <br />
                   tx: 0x9e12...f0a3 · anchored
                 </div>
-                <div className="mt-5 flex items-center gap-1.5 text-xs text-mist/50">
+                <div className="mt-5 flex items-center gap-1.5 text-xs text-mist/68">
                   <ShieldCheck size={13} /> Independently verifiable via the ledger explorer
                 </div>
               </motion.div>

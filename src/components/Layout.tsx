@@ -28,21 +28,21 @@ export default function Layout() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-ocean-radial text-white">
-      <div className="pointer-events-none fixed inset-0 grid-overlay opacity-40" />
+    <div className="min-h-screen bg-ocean-radial text-slate-900">
+      <div className="pointer-events-none fixed inset-0 grid-overlay opacity-60" />
 
       {/* Desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-white/[0.06] bg-[#040f13]/80 backdrop-blur-xl lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-slate-900/[0.07] bg-white/85 backdrop-blur-xl lg:flex">
         <SidebarContent />
       </aside>
 
       {/* Mobile top bar */}
-      <div className="sticky top-0 z-40 flex items-center justify-between border-b border-white/[0.06] bg-[#040f13]/90 px-4 py-3 backdrop-blur-xl lg:hidden">
+      <div className="sticky top-0 z-40 flex items-center justify-between border-b border-slate-900/[0.07] bg-white/90 px-4 py-3 backdrop-blur-xl lg:hidden">
         <div className="flex items-center gap-2">
           <ShieldMark size={26} />
           <Wordmark className="text-lg" />
         </div>
-        <button onClick={() => setOpen(true)} className="rounded-lg p-2 text-mist hover:bg-white/5">
+        <button onClick={() => setOpen(true)} className="rounded-lg p-2 text-mist hover:bg-slate-900/5">
           <Menu size={22} />
         </button>
       </div>
@@ -55,17 +55,17 @@ export default function Layout() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setOpen(false)}
-              className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm lg:hidden"
+              className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm lg:hidden"
             />
             <motion.aside
               initial={{ x: -280 }}
               animate={{ x: 0 }}
               exit={{ x: -280 }}
               transition={{ type: "spring", damping: 28, stiffness: 300 }}
-              className="fixed inset-y-0 left-0 z-50 flex w-72 flex-col bg-[#040f13] lg:hidden"
+              className="fixed inset-y-0 left-0 z-50 flex w-72 flex-col bg-white lg:hidden"
             >
               <div className="flex justify-end p-3">
-                <button onClick={() => setOpen(false)} className="rounded-lg p-2 text-mist hover:bg-white/5">
+                <button onClick={() => setOpen(false)} className="rounded-lg p-2 text-mist hover:bg-slate-900/5">
                   <X size={20} />
                 </button>
               </div>
@@ -89,7 +89,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         <ShieldMark size={30} />
         <div>
           <Wordmark className="text-lg leading-none" />
-          <p className="mt-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-mist/50">Blue Carbon MRV</p>
+          <p className="mt-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-mist/82">Blue Carbon MRV</p>
         </div>
       </div>
 
@@ -103,14 +103,14 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
             className={({ isActive }) =>
               `group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all ${
                 isActive
-                  ? "bg-gradient-to-r from-cyan-glow/15 to-teal-glow/5 text-white shadow-[inset_0_0_0_1px_rgba(34,211,238,0.25)]"
-                  : "text-mist/70 hover:bg-white/[0.04] hover:text-white"
+                  ? "bg-gradient-to-r from-cyan-glow/12 to-teal-glow/5 text-slate-900 shadow-[inset_0_0_0_1px_rgba(8,145,178,0.25)]"
+                  : "text-mist hover:bg-slate-900/[0.04] hover:text-slate-900"
               }`
             }
           >
             {({ isActive }) => (
               <>
-                <item.icon size={17} className={isActive ? "text-cyan-glow" : "text-mist/50 group-hover:text-mist"} />
+                <item.icon size={17} className={isActive ? "text-cyan-glow" : "text-mist/82 group-hover:text-mist"} />
                 {item.label}
               </>
             )}
@@ -118,17 +118,17 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         ))}
       </nav>
 
-      <div className="mt-6 rounded-xl border border-white/[0.06] bg-white/[0.02] p-3.5">
+      <div className="mt-6 rounded-xl border border-slate-900/[0.06] bg-slate-900/[0.02] p-3.5">
         <div className="flex items-center gap-2 text-xs font-semibold text-emerald-glow">
           <Radio size={13} className="animate-pulse" />
           Registry Live
         </div>
-        <p className="mt-1.5 text-[11px] leading-relaxed text-mist/50">
+        <p className="mt-1.5 text-[11px] leading-relaxed text-mist/88">
           Hyperledger Fabric consortium · 4 validator nodes synced
         </p>
       </div>
 
-      <div className="mt-4 px-2 text-[10px] leading-relaxed text-mist/35">
+      <div className="mt-4 px-2 text-[10px] leading-relaxed text-mist/75">
         Prototype interface · Ministry of Earth Sciences (NCCR) · SIH 2026 · PSID 25038
       </div>
     </div>

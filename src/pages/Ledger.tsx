@@ -15,10 +15,10 @@ export default function Ledger() {
   return (
     <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
       <SectionKicker>Blockchain Layer</SectionKicker>
-      <h1 className="mt-4 font-display text-3xl font-semibold text-white sm:text-4xl">
+      <h1 className="mt-4 font-display text-3xl font-semibold text-slate-900 sm:text-4xl">
         The final layer, not a shortcut.
       </h1>
-      <p className="mt-3 max-w-2xl text-sm leading-relaxed text-mist/65">
+      <p className="mt-3 max-w-2xl text-sm leading-relaxed text-mist/78">
         A permissioned Hyperledger Fabric registry run by an NCCR / state coastal-department /
         independent-auditor consortium, with periodic hash summaries anchored to Polygon for
         public, buyer-facing transparency.
@@ -27,34 +27,34 @@ export default function Ledger() {
       <div className="mt-6 flex flex-wrap gap-3">
         <Card className="flex items-center gap-2.5 px-4 py-2.5">
           <Layers size={14} className="text-cyan-glow" />
-          <span className="text-xs text-mist/70">4 validator nodes · Hyperledger Fabric</span>
+          <span className="text-xs text-mist/82">4 validator nodes · Hyperledger Fabric</span>
         </Card>
         <Card className="flex items-center gap-2.5 px-4 py-2.5">
           <Link2 size={14} className="text-teal-glow" />
-          <span className="text-xs text-mist/70">Public anchor · Polygon, every 6 hrs</span>
+          <span className="text-xs text-mist/82">Public anchor · Polygon, every 6 hrs</span>
         </Card>
         <Card className="flex items-center gap-2.5 px-4 py-2.5">
           <ShieldCheck size={14} className="text-emerald-glow" />
-          <span className="text-xs text-mist/70">Off-chain evidence · IPFS</span>
+          <span className="text-xs text-mist/82">Off-chain evidence · IPFS</span>
         </Card>
       </div>
 
       {/* Contracts */}
-      <p className="mt-10 text-xs font-semibold uppercase tracking-wider text-mist/45">Smart Contracts</p>
+      <p className="mt-10 text-xs font-semibold uppercase tracking-wider text-mist/65">Smart Contracts</p>
       <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {contractRegistry.map((c) => (
           <button key={c.name} onClick={() => setFilter(filter === c.name ? null : c.name)} className="text-left">
             <Card
-              className={`h-full p-5 transition-all ${filter === c.name ? "border-cyan-glow/40 shadow-[0_0_0_1px_rgba(34,211,238,0.3)]" : ""}`}
+              className={`h-full p-5 transition-all ${filter === c.name ? "border-cyan-glow/40 shadow-[0_0_0_1px_rgba(8,145,178,0.3)]" : ""}`}
               hover
             >
               <div className="flex items-center justify-between">
                 <span className="font-mono text-[13px] font-semibold" style={{ color: c.color }}>
                   {c.name}
                 </span>
-                <span className="font-mono text-[10px] text-mist/40">{c.txCount.toLocaleString()} tx</span>
+                <span className="font-mono text-[10px] text-mist/62">{c.txCount.toLocaleString()} tx</span>
               </div>
-              <p className="mt-2.5 text-[12px] leading-relaxed text-mist/60">{c.desc}</p>
+              <p className="mt-2.5 text-[12px] leading-relaxed text-mist/75">{c.desc}</p>
             </Card>
           </button>
         ))}
@@ -62,18 +62,18 @@ export default function Ledger() {
 
       {/* Block explorer */}
       <div className="mt-10 flex items-center justify-between">
-        <p className="text-xs font-semibold uppercase tracking-wider text-mist/45">
+        <p className="text-xs font-semibold uppercase tracking-wider text-mist/65">
           Recent Blocks {filter && <span className="text-cyan-glow">· {filter}</span>}
         </p>
         {filter && (
-          <button onClick={() => setFilter(null)} className="text-[11px] text-mist/50 hover:text-white">
+          <button onClick={() => setFilter(null)} className="text-[11px] text-mist/68 hover:text-slate-900">
             Clear filter
           </button>
         )}
       </div>
 
       <div className="relative mt-4 space-y-3">
-        <div className="absolute bottom-4 left-[27px] top-4 w-px bg-gradient-to-b from-cyan-glow/40 via-white/10 to-transparent" />
+        <div className="absolute bottom-4 left-[27px] top-4 w-px bg-gradient-to-b from-cyan-glow/40 via-slate-900/10 to-transparent" />
         {blocks.map((b, i) => (
           <motion.div
             key={b.hash}
@@ -82,13 +82,13 @@ export default function Ledger() {
             transition={{ duration: 0.35, delay: i * 0.05 }}
             className="relative flex gap-4 pl-0"
           >
-            <div className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#040f13] font-mono text-[10px] text-cyan-glow/80">
-              <Link2 size={16} className="text-cyan-glow/60" />
+            <div className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-slate-900/10 bg-slate-900/[0.03] font-mono text-[10px] text-cyan-glow/80">
+              <Link2 size={16} className="text-cyan-glow/70" />
             </div>
             <Card className="flex-1 p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-xs text-white">#{b.height.toLocaleString()}</span>
+                  <span className="font-mono text-xs text-slate-900">#{b.height.toLocaleString()}</span>
                   <ContractBadge name={b.contract} />
                 </div>
                 {b.anchored ? (
@@ -97,8 +97,8 @@ export default function Ledger() {
                   <Badge tone="amber"><Clock size={10} /> Pending anchor</Badge>
                 )}
               </div>
-              <p className="mt-2.5 text-[13px] leading-relaxed text-mist/75">{b.summary}</p>
-              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[10.5px] text-mist/40">
+              <p className="mt-2.5 text-[13px] leading-relaxed text-mist/85">{b.summary}</p>
+              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[10.5px] text-mist/62">
                 <span className="flex items-center gap-1"><Clock size={10} /> {b.timestamp}</span>
                 <span className="flex items-center gap-1"><User size={10} /> {b.proposer}</span>
                 <span className="font-mono">hash {b.hash}</span>
@@ -111,13 +111,13 @@ export default function Ledger() {
 
       <Card className="mt-8 flex flex-wrap items-center justify-between gap-4 p-6" strong>
         <div>
-          <p className="text-sm font-semibold text-white">Independently verify the registry state</p>
-          <p className="mt-1 text-xs text-mist/55">
+          <p className="text-sm font-semibold text-slate-900">Independently verify the registry state</p>
+          <p className="mt-1 text-xs text-mist/72">
             Public anchor transactions are viewable on any Polygon block explorer — auditors don't
             need consortium access to confirm the registry hasn't been altered.
           </p>
         </div>
-        <span className="flex shrink-0 cursor-not-allowed items-center gap-1.5 rounded-full border border-white/15 px-4 py-2 text-xs font-medium text-mist/50">
+        <span className="flex shrink-0 cursor-not-allowed items-center gap-1.5 rounded-full border border-slate-900/12 px-4 py-2 text-xs font-medium text-mist/68">
           View on Polygonscan <ExternalLink size={12} />
         </span>
       </Card>

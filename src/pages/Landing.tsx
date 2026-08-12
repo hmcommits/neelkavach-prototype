@@ -70,7 +70,7 @@ export default function Landing() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.15 }}
-          className="mt-7 max-w-3xl font-display text-5xl font-semibold leading-[1.08] tracking-tight text-white sm:text-6xl"
+          className="mt-7 max-w-3xl font-display text-5xl font-semibold leading-[1.08] tracking-tight text-slate-900 sm:text-6xl"
         >
           A shield for the coastline.
           <br />
@@ -81,11 +81,11 @@ export default function Landing() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.25 }}
-          className="mt-6 max-w-2xl text-balance text-base leading-relaxed text-mist/80 sm:text-lg"
+          className="mt-6 max-w-2xl text-balance text-base leading-relaxed text-mist/88 sm:text-lg"
         >
           NeelKavach is a living, satellite-linked registry for India's mangrove, seagrass, and
           salt-marsh restoration — where every claim passes independent cryptographic, biological,
-          and human verification <span className="text-white">before</span> a blockchain ever
+          and human verification <span className="text-slate-900">before</span> a blockchain ever
           records it as true.
         </motion.p>
 
@@ -115,11 +115,11 @@ export default function Landing() {
         >
           {heroStats.map((s) => (
             <Card key={s.label} className="px-4 py-5">
-              <p className="font-display text-2xl font-semibold text-white sm:text-3xl">
+              <p className="font-display text-2xl font-semibold text-slate-900 sm:text-3xl">
                 {s.value.toLocaleString()}
                 <span className="text-cyan-glow">{s.suffix}</span>
               </p>
-              <p className="mt-1 text-[11px] font-medium leading-snug text-mist/60">{s.label}</p>
+              <p className="mt-1 text-[11px] font-medium leading-snug text-mist/75">{s.label}</p>
             </Card>
           ))}
         </motion.div>
@@ -130,10 +130,10 @@ export default function Landing() {
         <div className="grid gap-10 lg:grid-cols-5">
           <div className="lg:col-span-2">
             <SectionKicker>The Problem</SectionKicker>
-            <h2 className="mt-4 font-display text-3xl font-semibold leading-tight text-white">
-              A blockchain only makes a record tamper-proof <span className="text-mist/50">after</span> it's entered.
+            <h2 className="mt-4 font-display text-3xl font-semibold leading-tight text-slate-900">
+              A blockchain only makes a record tamper-proof <span className="text-mist/68">after</span> it's entered.
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-mist/70">
+            <p className="mt-4 text-sm leading-relaxed text-mist/82">
               It does nothing to verify the record was true <em>when</em> entered — the well-documented
               "oracle problem." A system that only chains, contracts, an app, and a dashboard produces
               a highly trustworthy record of an untrustworthy claim.
@@ -155,7 +155,7 @@ export default function Landing() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.05 }}
               >
-                <Card className="h-full p-4 text-sm leading-relaxed text-mist/75" hover>
+                <Card className="h-full p-4 text-sm leading-relaxed text-mist/85" hover>
                   {t}
                 </Card>
               </motion.div>
@@ -167,7 +167,7 @@ export default function Landing() {
       {/* Features */}
       <section className="relative mx-auto max-w-6xl px-6 py-14">
         <SectionKicker>The Solution</SectionKicker>
-        <h2 className="mt-4 max-w-2xl font-display text-3xl font-semibold leading-tight text-white">
+        <h2 className="mt-4 max-w-2xl font-display text-3xl font-semibold leading-tight text-slate-900">
           Blockchain positioned correctly — as the final layer, not a replacement for verification.
         </h2>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -183,8 +183,8 @@ export default function Landing() {
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-glow/20 to-teal-glow/5 text-cyan-glow">
                   <f.icon size={19} />
                 </div>
-                <h3 className="mt-4 font-display text-base font-semibold text-white">{f.title}</h3>
-                <p className="mt-2 text-[13px] leading-relaxed text-mist/65">{f.desc}</p>
+                <h3 className="mt-4 font-display text-base font-semibold text-slate-900">{f.title}</h3>
+                <p className="mt-2 text-[13px] leading-relaxed text-mist/78">{f.desc}</p>
               </Card>
             </motion.div>
           ))}
@@ -196,9 +196,9 @@ export default function Landing() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <SectionKicker>End-to-End Flow</SectionKicker>
-            <h2 className="mt-4 font-display text-3xl font-semibold text-white">From planting to a verified credit.</h2>
+            <h2 className="mt-4 font-display text-3xl font-semibold text-slate-900">From planting to a verified credit.</h2>
           </div>
-          <Link to="/pipeline" className="flex items-center gap-1.5 text-sm font-semibold text-cyan-glow hover:text-white">
+          <Link to="/pipeline" className="flex items-center gap-1.5 text-sm font-semibold text-cyan-glow hover:text-slate-900">
             Walk through the full pipeline <ArrowRight size={15} />
           </Link>
         </div>
@@ -215,12 +215,12 @@ export default function Landing() {
             >
               <Card className="h-full p-4" hover>
                 <span className="font-mono text-[11px] text-cyan-glow/70">0{i + 1}</span>
-                <h4 className="mt-2 font-display text-sm font-semibold text-white">{step.title}</h4>
-                <p className="mt-1.5 text-[11px] leading-relaxed text-mist/55">{step.subtitle}</p>
+                <h4 className="mt-2 font-display text-sm font-semibold text-slate-900">{step.title}</h4>
+                <p className="mt-1.5 text-[11px] leading-relaxed text-mist/72">{step.subtitle}</p>
               </Card>
               {i < pipelineSteps.length - 1 && (
                 <div className="absolute -right-2.5 top-1/2 z-10 hidden -translate-y-1/2 lg:block">
-                  <ArrowRight size={14} className="text-mist/25" />
+                  <ArrowRight size={14} className="text-mist/55" />
                 </div>
               )}
             </motion.div>
@@ -233,10 +233,10 @@ export default function Landing() {
         <Card strong className="grid gap-8 overflow-hidden p-8 sm:p-10 lg:grid-cols-3">
           <div className="lg:col-span-2">
             <SectionKicker>Beyond Carbon</SectionKicker>
-            <h2 className="mt-4 font-display text-2xl font-semibold text-white sm:text-3xl">
+            <h2 className="mt-4 font-display text-2xl font-semibold text-slate-900 sm:text-3xl">
               Every verified patch does more than sequester CO₂.
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-mist/70">
+            <p className="mt-4 text-sm leading-relaxed text-mist/82">
               Storm-surge protection value is calculated using Verra's SD VISta co-benefit
               methodology, and an auto-generated growth-timeline video — built only from
               already-verified frames — is returned to the community for their own use.

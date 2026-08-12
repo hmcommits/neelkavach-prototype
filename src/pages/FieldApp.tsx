@@ -104,10 +104,10 @@ export default function FieldApp() {
   return (
     <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
       <SectionKicker>Field Capture App</SectionKicker>
-      <h1 className="mt-4 font-display text-3xl font-semibold text-white sm:text-4xl">
+      <h1 className="mt-4 font-display text-3xl font-semibold text-slate-900 sm:text-4xl">
         Tamper-resistant, by construction.
       </h1>
-      <p className="mt-3 max-w-2xl text-sm leading-relaxed text-mist/65">
+      <p className="mt-3 max-w-2xl text-sm leading-relaxed text-mist/78">
         The mobile app used by NGOs, panchayats, and community verifiers in the field. In-app
         camera only — no gallery uploads. Try the simulated capture flow on the right.
       </p>
@@ -140,13 +140,13 @@ export default function FieldApp() {
               <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-cyan-glow/10 text-cyan-glow">
                 <f.icon size={16} />
               </div>
-              <h3 className="mt-3 font-display text-sm font-semibold text-white">{f.title}</h3>
-              <p className="mt-1.5 text-[12.5px] leading-relaxed text-mist/60">{f.desc}</p>
+              <h3 className="mt-3 font-display text-sm font-semibold text-slate-900">{f.title}</h3>
+              <p className="mt-1.5 text-[12.5px] leading-relaxed text-mist/75">{f.desc}</p>
             </Card>
           ))}
 
           <Card className="p-5 sm:col-span-2" strong>
-            <p className="text-xs font-semibold uppercase tracking-wider text-mist/45">Declared species for this capture</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-mist/65">Declared species for this capture</p>
             <div className="mt-3 flex flex-wrap gap-2">
               {speciesOptions.map((s) => (
                 <button
@@ -156,14 +156,14 @@ export default function FieldApp() {
                   className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors disabled:opacity-40 ${
                     species === s
                       ? "border-cyan-glow/40 bg-cyan-glow/10 text-cyan-glow"
-                      : "border-white/10 text-mist/60 hover:text-white"
+                      : "border-slate-900/10 text-mist/75 hover:text-slate-900"
                   }`}
                 >
                   {s}
                 </button>
               ))}
             </div>
-            <p className="mt-3 text-[12px] leading-relaxed text-mist/55">
+            <p className="mt-3 text-[12px] leading-relaxed text-mist/72">
               The pre-registration advisory already confirmed this species is viable for this
               region's salinity/tidal profile — the AI verification layer below will independently
               confirm it from the capture itself.
@@ -193,7 +193,7 @@ export default function FieldApp() {
               )}
             </AnimatePresence>
           </PhoneFrame>
-          <p className="mt-4 text-center text-[11px] text-mist/40">
+          <p className="mt-4 text-center text-[11px] text-mist/62">
             Simulated flow · no camera or GPS is actually accessed
           </p>
         </div>
@@ -429,7 +429,7 @@ function VerifyScreen({ passed, mediaType }: { passed: string[]; mediaType: Medi
                   <motion.p
                     initial={{ opacity: 0, height: 0 }}
                     animate={{ opacity: 1, height: "auto" }}
-                    className="text-[10px] leading-snug text-mist/50"
+                    className="text-[10px] leading-snug text-mist/68"
                   >
                     {c.detail}
                   </motion.p>
@@ -471,7 +471,7 @@ function DoneScreen({
       <h4 className="mt-4 font-display text-base font-semibold text-white">
         {mediaType === "video" ? "Clip" : "Capture"} verified & sealed
       </h4>
-      <p className="mt-1.5 text-[11.5px] leading-relaxed text-mist/55">
+      <p className="mt-1.5 text-[11.5px] leading-relaxed text-mist/72">
         {species} · {mediaType === "video" ? `${formatTime(seconds)} clip` : "photo"} queued for the AI
         verification layer and milestone crediting.
       </p>
@@ -488,11 +488,11 @@ function DoneScreen({
       </div>
       <button
         onClick={onReset}
-        className="mt-6 flex items-center gap-1.5 rounded-full border border-white/15 px-4 py-2 text-xs font-medium text-mist/70 hover:text-white"
+        className="mt-6 flex items-center gap-1.5 rounded-full border border-white/15 px-4 py-2 text-xs font-medium text-mist/82 hover:text-white"
       >
         <RotateCcw size={12} /> New capture
       </button>
-      <div className="mt-4 flex items-center gap-1 text-[10px] text-mist/35">
+      <div className="mt-4 flex items-center gap-1 text-[10px] text-mist/60">
         <ChevronLeft size={11} /> Swipe to view submission queue
       </div>
     </motion.div>
